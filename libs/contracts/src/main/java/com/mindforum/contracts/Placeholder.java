@@ -1,0 +1,1 @@
+package com.mindforum.contracts; public class Placeholder{ }

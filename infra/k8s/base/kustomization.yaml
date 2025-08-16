@@ -1,0 +1,12 @@
+resources:
+  - gateway.yaml
+  - auth.yaml
+  - users.yaml
+  - posts.yaml
+  - comments.yaml
+  - votes.yaml
+  - search.yaml
+  - moderation.yaml
+  - notifications.yaml
+  - content-safety.yaml
+  - ingress.yaml

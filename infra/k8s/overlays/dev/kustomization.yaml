@@ -1,0 +1,36 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: mindforum-dev
+resources:
+  - ../../base
+images:
+  - name: REPLACE_REGISTRY/mindforum-gateway
+    newName: REPLACE_REGISTRY/mindforum-gateway
+    newTag: dev
+  - name: REPLACE_REGISTRY/mindforum-auth
+    newName: REPLACE_REGISTRY/mindforum-auth
+    newTag: dev
+  - name: REPLACE_REGISTRY/mindforum-users
+    newName: REPLACE_REGISTRY/mindforum-users
+    newTag: dev
+  - name: REPLACE_REGISTRY/mindforum-posts
+    newName: REPLACE_REGISTRY/mindforum-posts
+    newTag: dev
+  - name: REPLACE_REGISTRY/mindforum-comments
+    newName: REPLACE_REGISTRY/mindforum-comments
+    newTag: dev
+  - name: REPLACE_REGISTRY/mindforum-votes
+    newName: REPLACE_REGISTRY/mindforum-votes
+    newTag: dev
+  - name: REPLACE_REGISTRY/mindforum-search
+    newName: REPLACE_REGISTRY/mindforum-search
+    newTag: dev
+  - name: REPLACE_REGISTRY/mindforum-moderation
+    newName: REPLACE_REGISTRY/mindforum-moderation
+    newTag: dev
+  - name: REPLACE_REGISTRY/mindforum-notifications
+    newName: REPLACE_REGISTRY/mindforum-notifications
+    newTag: dev
+  - name: REPLACE_REGISTRY/mindforum-content-safety
+    newName: REPLACE_REGISTRY/mindforum-content-safety
+    newTag: dev

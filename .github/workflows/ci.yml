@@ -1,0 +1,25 @@
+name: ci
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build with Maven
+        run: mvn -q -DskipTests package
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Build service images (no push)
+        run: |
+          REGISTRY=ghcr.io/placeholder
+          for s in gateway auth users posts comments votes search moderation notifications content-safety; do
+            docker build -t $REGISTRY/mindforum-$s:ci -f services/$s/Dockerfile .
+          done

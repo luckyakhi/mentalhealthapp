@@ -1,0 +1,1 @@
+package com.mindforum.common; public class Placeholder{ }
